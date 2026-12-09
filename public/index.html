@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17332f">
+  <title>Agenda de Salas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#reservas">
+        <span class="brand-mark" aria-hidden="true"><span class="icon icon-calendar"></span></span>
+        <span>Agenda de Salas</span>
+      </a>
+      <nav class="navigation" aria-label="Menu principal">
+        <a href="#reservas" data-view="reservas" aria-current="page">
+          <span class="icon icon-list" aria-hidden="true"></span>Reservas
+        </a>
+        <a href="#salas" data-view="salas">
+          <span class="icon icon-room" aria-hidden="true"></span>Salas
+        </a>
+      </nav>
+    </header>
+
+    <main id="conteudo" class="workspace" tabindex="-1">
+      <section id="reservas" aria-labelledby="titulo-reservas">
+        <header class="page-heading">
+          <h1 id="titulo-reservas" tabindex="-1">Reservas</h1>
+          <p class="period" id="periodo" hidden>
+            <span class="icon icon-calendar" aria-hidden="true"></span>
+            <span id="periodo-texto"></span>
+          </p>
+        </header>
+
+        <div class="filters" id="filtros" hidden>
+          <div class="filter-line">
+            <div class="filter-field search-field">
+              <label for="busca">Buscar reservas</label>
+              <div class="search-control">
+                <span class="icon icon-search" aria-hidden="true"></span>
+                <input type="search" id="busca" placeholder="Código, nome, sala ou atividade" autocomplete="off" spellcheck="false">
+                <button id="limpar-busca" class="icon-button" type="button" aria-label="Limpar busca" hidden>
+                  <span class="icon icon-close" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <div class="filter-field room-field">
+              <label for="filtro-sala">Sala</label>
+              <select id="filtro-sala">
+                <option value="">Todas as salas</option>
+              </select>
+            </div>
+            <div class="filter-field date-field">
+              <label for="filtro-data">Data</label>
+              <input id="filtro-data" type="date">
+            </div>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="results-summary">
+            <p class="results-count" id="contagem" role="status">Carregando reservas…</p>
+            <button id="limpar-filtros" class="text-button" type="button" hidden>Limpar filtros</button>
+          </div>
+          <div id="lista-reservas"></div>
+        </div>
+      </section>
+
+      <section id="salas" aria-labelledby="titulo-salas" hidden>
+        <header class="page-heading">
+          <h1 id="titulo-salas" tabindex="-1">Salas</h1>
+          <p class="period" id="contagem-salas" role="status"></p>
+        </header>
+        <div id="lista-salas" class="room-grid"></div>
+      </section>
+      <noscript><p class="empty-state">Ative o JavaScript para consultar a agenda.</p></noscript>
+    </main>
+  </div>
+
+  <template id="modelo-reserva">
+    <li class="booking-row">
+      <div class="booking-time">
+        <span class="sr-only">Horário</span>
+        <span data-campo="inicio"></span>
+        <span class="booking-end" data-campo="fim"></span>
+      </div>
+      <div class="booking-description">
+        <span class="booking-code" data-campo="id"></span>
+        <span class="booking-title" data-campo="atividade"></span>
+      </div>
+      <div class="booking-room">
+        <span class="sr-only">Sala</span>
+        <span data-campo="sala"></span>
+      </div>
+      <div class="booking-owner">
+        <span class="sr-only">Responsável</span>
+        <span data-campo="responsavel"></span>
+      </div>
+      <button class="detail-button" data-campo="acao" type="button" aria-expanded="false">
+        Detalhes<span class="detail-chevron" aria-hidden="true"></span>
+      </button>
+      <dl class="booking-details" data-campo="detalhes" hidden></dl>
+    </li>
+  </template>
+
+  <template id="modelo-sala">
+    <article class="room-card">
+      <span class="room-mark" aria-hidden="true"><span class="icon icon-room"></span></span>
+      <h2 data-campo="nome"></h2>
+      <p data-campo="localizacao"></p>
+      <p data-campo="capacidade" class="room-capacity"></p>
+      <button type="button" data-campo="acao" class="text-button room-action">
+        Ver reservas<span class="arrow" aria-hidden="true">→</span>
+      </button>
+    </article>
+  </template>
+</body>
+</html>

@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    init: true
+    ports:
+      - "${APP_HOST:-127.0.0.1}:${APP_PORT:-18090}:3000"
+    environment:
+      PORT: "3000"
+      DADOS_PATH: /app/estado/agenda.json
+    volumes:
+      - agenda:/app/estado
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  agenda:

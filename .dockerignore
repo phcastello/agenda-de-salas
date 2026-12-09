@@ -1,0 +1,6 @@
+.git
+.env
+.env.*
+estado/
+*.log
+.DS_Store
